@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Apresentação · Treinamento Comercial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw; height: 100vh;
+    background: #000;
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    overflow: hidden;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #frame {
+    width: 1600px;
+    height: 900px;
+    border: 0;
+    background: #f5f4f3;
+    transform-origin: center center;
+  }
+  .empty {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  /* HUD */
+  #hud {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    padding: 16px 24px 24px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    z-index: 10;
+    transition: opacity 0.3s;
+  }
+  #hud button {
+    background: rgba(0,21,37,0.92);
+    border: 1px solid #2D3B4A;
+    color: #E6EEF3;
+    padding: 10px 18px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  #hud button:hover { border-color: #B9915B; color: #B9915B; }
+  #counter {
+    color: #E6EEF3;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: rgba(0,21,37,0.92);
+    padding: 10px 18px;
+    border: 1px solid #2D3B4A;
+  }
+  #counter b { color: #B9915B; }
+  #hud.hidden { opacity: 0; pointer-events: none; }
+  /* Help overlay */
+  #help {
+    position: fixed;
+    top: 24px; right: 24px;
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: rgba(0,21,37,0.85);
+    padding: 8px 14px;
+    border: 1px solid #2D3B4A;
+    z-index: 11;
+    transition: opacity 0.3s;
+  }
+  #help.hidden { opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="empty" id="empty">Carregando…</div>
+</div>
+<div id="help">← → navegar · Esc sair · H esconder</div>
+<nav id="hud">
+  <button id="prev" type="button">← Anterior</button>
+  <span id="counter"><b>01</b> / 35</span>
+  <button id="next" type="button">Próximo →</button>
+  <button id="close" type="button" style="margin-left:8px;">Fechar (Esc)</button>
+</nav>
+<script>
+const slides = [
+  '01-capa.html','02-agenda.html','03-divisor-m1.html','04-jornada.html',
+  '05-icp.html','06-dores.html','07-divisor-m2.html','08-pilares.html',
+  '09-jornada-aluno.html','10-modulos.html','11-m1-governanca.html',
+  '12-m2-planejamento.html','13-m3-fundador.html','14-m4-cultura.html',
+  '15-m5-vendas.html','16-m6-growth.html','17-m7-ia.html','18-board.html',
+  '19-agenda-programa.html','20-divisor-m3.html','21-provocacao.html',
+  '22-dor-central.html','23-framework-5-passos.html','24-divisor-m4.html',
+  '25-obj-quote.html','26-obj-01-caro.html','27-obj-02-pensar.html',
+  '28-obj-03-tempo.html','29-obj-04-mba.html','30-obj-05-bem.html',
+  '31-divisor-m5.html','32-mp-quote.html','33-top-performers.html',
+  '34-tabela-obj.html','35-encerramento.html'
+];
+
+const stage = document.getElementById('stage');
+const empty = document.getElementById('empty');
+const counter = document.getElementById('counter');
+const hud = document.getElementById('hud');
+const help = document.getElementById('help');
+let idx = 0;
+let frame = null;
+
+function fit() {
+  if (!frame) return;
+  const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+  frame.style.transform = `scale(${s})`;
+}
+
+function load(i) {
+  idx = ((i % slides.length) + slides.length) % slides.length;
+  if (empty && empty.parentNode) empty.remove();
+  if (frame) frame.remove();
+  frame = document.createElement('iframe');
+  frame.id = 'frame';
+  frame.src = slides[idx];
+  frame.addEventListener('load', () => {
+    fit();
+    // Try fullscreen
+    if (idx === 0) {
+      try { document.documentElement.requestFullscreen(); } catch (e) {}
+    }
+  });
+  stage.appendChild(frame);
+  counter.innerHTML = `<b>${String(idx+1).padStart(2,'0')}</b> / ${slides.length}`;
+  // Always fit after append
+  setTimeout(fit, 50);
+}
+
+document.getElementById('prev').addEventListener('click', () => load(idx - 1));
+document.getElementById('next').addEventListener('click', () => load(idx + 1));
+document.getElementById('close').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  window.close();
+  setTimeout(() => { location.href = 'index.html'; }, 100);
+});
+
+window.addEventListener('resize', fit);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
+    e.preventDefault(); load(idx + 1);
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+    e.preventDefault(); load(idx - 1);
+  }
+  if (e.key === 'Escape') {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else { window.close(); setTimeout(() => location.href = 'index.html', 100); }
+  }
+  if (e.key === 'Home') { e.preventDefault(); load(0); }
+  if (e.key === 'End')  { e.preventDefault(); load(slides.length - 1); }
+  if (e.key === 'h' || e.key === 'H') {
+    hud.classList.toggle('hidden');
+    help.classList.toggle('hidden');
+  }
+});
+
+// Init
+load(0);
+</script>
+</body>
+</html>

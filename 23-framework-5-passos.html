@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>23 · Framework · 5 Passos</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute; left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head .eyebrow { margin-bottom: 24px; }
+  .head h1 {
+    font-family: var(--f-display);
+    font-weight: 600; font-size: 60px; line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+  .head h1 em { font-style: italic; font-weight: 500; }
+
+  /* 5 colunas com hairline vertical entre elas */
+  .steps {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 240px; bottom: 100px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .step {
+    padding: 0 18px;
+    border-left: 1px solid var(--rule);
+    display: flex; flex-direction: column;
+  }
+  .step:first-child { border-left: 1px solid var(--ink); padding-left: 0; }
+  .step:last-child { padding-right: 0; }
+  .step .n {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .step h3 {
+    font-family: var(--f-display);
+    font-size: 22px; font-weight: 600;
+    line-height: 1.15;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .step .col-label {
+    font-family: var(--f-mono);
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .step .col-val {
+    font-family: var(--f-text);
+    font-size: 13px; line-height: 1.45;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+  }
+  .step .col-val--objetivo {
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+  }
+
+  .foot {
+    position: absolute;
+    left: var(--pad); right: var(--pad); bottom: 56px;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; justify-content: space-between;
+  }
+  .foot em { color: var(--accent); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Framework da conversa ideal">
+
+    <header class="head">
+      <div class="eyebrow">Módulo 03 · A Venda de Valor</div>
+      <h1>Framework da conversa <em>ideal</em> · 5 passos.</h1>
+    </header>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="n">Passo 01</div>
+        <h3>Descobrir a dor</h3>
+        <div class="col-label">O que fazer</div>
+        <div class="col-val">"Como está sua operação sem você?" · "Qual o maior gargalo do crescimento hoje?"</div>
+        <div class="col-label">Objetivo</div>
+        <div class="col-val col-val--objetivo">Fazer o cliente verbalizar a dor.</div>
+      </div>
+
+      <div class="step">
+        <div class="n">Passo 02</div>
+        <h3>Amplificar a urgência</h3>
+        <div class="col-label">O que fazer</div>
+        <div class="col-val">"Quanto está te custando não resolver isso?" · "O que acontece se continuar assim por 12 meses?"</div>
+        <div class="col-label">Objetivo</div>
+        <div class="col-val col-val--objetivo">Cliente percebe o custo do problema.</div>
+      </div>
+
+      <div class="step">
+        <div class="n">Passo 03</div>
+        <h3>Conectar a solução</h3>
+        <div class="col-label">O que fazer</div>
+        <div class="col-val">"Esse desafio é exatamente o que [módulo X] aborda no GE." · "Outros founders saíram com..."</div>
+        <div class="col-label">Objetivo</div>
+        <div class="col-val col-val--objetivo">GE como solução, não curso.</div>
+      </div>
+
+      <div class="step">
+        <div class="n">Passo 04</div>
+        <h3>Apresentar resultado</h3>
+        <div class="col-label">O que fazer</div>
+        <div class="col-val">"Leonardo cresceu 25% em 5 meses após o GE." · "Elisa Barreto: +75% de faturamento."</div>
+        <div class="col-label">Objetivo</div>
+        <div class="col-val col-val--objetivo">Prova social concreta.</div>
+      </div>
+
+      <div class="step">
+        <div class="n">Passo 05</div>
+        <h3>Apresentar o preço</h3>
+        <div class="col-label">O que fazer</div>
+        <div class="col-val">"Só agora: o investimento para tudo isso é R$ 47.900." · Conectar com a dor do passo 1.</div>
+        <div class="col-label">Objetivo</div>
+        <div class="col-val col-val--objetivo">Preço como consequência.</div>
+      </div>
+
+    </div>
+
+    <div class="foot">
+      <span>Sequência importa. <em>Não pule passos.</em></span>
+      <span>Preço é o passo 5, não o 1.</span>
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

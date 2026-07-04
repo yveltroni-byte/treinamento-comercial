@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>34 · Tabela Rápida de Objeções</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute; left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head .eyebrow { margin-bottom: 24px; }
+  .head h1 {
+    font-family: var(--f-display);
+    font-weight: 600; font-size: 60px; line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+  .head h1 em { font-style: italic; font-weight: 500; }
+  .head .sub {
+    margin-top: 14px;
+    font-family: var(--f-text);
+    font-size: 17px; line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .head .sub em { font-style: italic; color: var(--accent); }
+
+  /* Tabela */
+  .table {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 270px; bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--ink);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 360px 1fr 280px;
+    column-gap: 32px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .row.h {
+    border-bottom: 2px solid var(--ink);
+    padding: 12px 0;
+  }
+  .row.h .cell {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .row .cell.obj {
+    font-family: var(--f-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .row .cell.resp {
+    font-family: var(--f-text);
+    font-size: 16px; line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .row .cell.tom {
+    font-family: var(--f-text);
+    font-style: italic;
+    font-size: 14px; line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .row .cell.tom em { font-style: normal; color: var(--accent); font-weight: 500; }
+
+  .foot {
+    position: absolute;
+    left: var(--pad); right: var(--pad); bottom: 56px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+  .foot em { color: var(--accent); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Referência em reunião · Tabela de objeções">
+
+    <header class="head">
+      <div class="eyebrow">Módulo 05 · Melhores Práticas</div>
+      <h1>Tabela rápida de <em>objeções</em>.</h1>
+      <p class="sub">Referência para usar em <em>reunião</em> — sem folhear material.</p>
+    </header>
+
+    <div class="table">
+      <div class="row h">
+        <div class="cell">Objeção</div>
+        <div class="cell">Primeira resposta</div>
+        <div class="cell">Tom ideal</div>
+      </div>
+
+      <div class="row">
+        <div class="cell obj">Está caro</div>
+        <div class="cell resp">"Quanto custa esse problema por mês para você?"</div>
+        <div class="cell tom"><em>Empático</em> + racional</div>
+      </div>
+
+      <div class="row">
+        <div class="cell obj">Preciso pensar</div>
+        <div class="cell resp">"O que especificamente você precisa pensar?"</div>
+        <div class="cell tom"><em>Curioso</em>, sem pressão</div>
+      </div>
+
+      <div class="row">
+        <div class="cell obj">Não tenho tempo</div>
+        <div class="cell resp">"Você estar ocupado demais é exatamente o que o GE resolve."</div>
+        <div class="cell tom"><em>Direto</em>, com convicção</div>
+      </div>
+
+      <div class="row">
+        <div class="cell obj">Já fiz MBA</div>
+        <div class="cell resp">"MBA deu base teórica. O GE é o complemento prático e com gente que fez."</div>
+        <div class="cell tom"><em>Respeitoso</em>, não defensivo</div>
+      </div>
+
+      <div class="row">
+        <div class="cell obj">Empresa está bem</div>
+        <div class="cell resp">"O que você quer melhorar nos próximos 3 anos?"</div>
+        <div class="cell tom"><em>Explorador</em>, sem julgamento</div>
+      </div>
+
+      <div class="row">
+        <div class="cell obj">Preciso falar com sócio</div>
+        <div class="cell resp">"Claro. Como eu posso te ajudar a apresentar para ele?"</div>
+        <div class="cell tom"><em>Colaborativo</em></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      Imprima esta página ou mantenha <em>aberta</em> na próxima ligação.
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

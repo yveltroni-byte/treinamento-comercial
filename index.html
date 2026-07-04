@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Treinamento Comercial · G4 Educação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy-50:  #E6EEF3;
+    --navy-100: #B3CCD9;
+    --navy-200: #80AABF;
+    --navy-600: #001A2D;
+    --navy-700: #001525;
+    --navy-800: #00101D;
+    --gold-500: #B9915B;
+    --gold-300: #D4B189;
+    --ink:      #0F1419;
+    --muted:    #6B7278;
+    --rule:     #2D3B4A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--navy-700);
+    color: var(--navy-50);
+    font-family: 'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .deck {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 80px 64px 160px;
+  }
+  .deck-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 32px; margin-bottom: 48px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .deck-head h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--navy-50); font-size: 44px; line-height: 1; font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .deck-head h1 em { color: var(--gold-500); font-style: italic; font-weight: 400; }
+  .deck-head .meta {
+    color: var(--navy-200);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .card {
+    position: relative;
+    background: var(--navy-600);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .2s, transform .2s, background .2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover { border-color: var(--gold-500); transform: translateY(-2px); background: var(--navy-800); }
+  .card .preview {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+    background: #f5f4f3;
+    pointer-events: none;
+  }
+  .card .preview iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1600px; height: 900px;
+    border: none;
+    pointer-events: none;
+    transform-origin: top left;
+  }
+  .card .info {
+    display: flex; align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .card .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold-500);
+    flex-shrink: 0;
+  }
+  .card .name {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    color: var(--navy-100);
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card .open {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .card:hover .open { opacity: 1; color: var(--gold-500); }
+
+  .present-btn {
+    position: fixed; bottom: 32px; right: 40px; z-index: 100;
+    background: var(--gold-500); color: var(--navy-700);
+    border: none; cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 14px 28px;
+    transition: background .2s, transform .2s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    text-decoration: none;
+  }
+  .present-btn:hover { background: var(--gold-300); transform: translateY(-2px); }
+
+  .footer-hint {
+    max-width: 1600px;
+    margin: 32px auto 0;
+    padding: 0 64px;
+    color: var(--navy-200);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <div class="deck-head">
+    <h1>Treinamento Comercial <em>·</em> G4 Gestão e Estratégia</h1>
+    <div class="meta">35 slides · 5 módulos · Paper + Navy + Gold</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="footer-hint">
+    Clique em um slide para abrir em nova aba · Apresentar do início abre modo tela cheia
+  </div>
+</div>
+
+<a class="present-btn" id="presentBtn" href="presenter.html" target="_blank" rel="noopener">
+  ▶ Apresentar do início
+</a>
+
+<script>
+const slides = [
+  { n: 1,  file: '01-capa.html',                    name: 'Capa' },
+  { n: 2,  file: '02-agenda.html',                  name: 'Agenda do Treinamento' },
+  { n: 3,  file: '03-divisor-m1.html',              name: 'Módulo 01 · O Programa' },
+  { n: 4,  file: '04-jornada.html',                 name: 'Jornada do Empresário' },
+  { n: 5,  file: '05-icp.html',                     name: 'ICP e Dados Reais' },
+  { n: 6,  file: '06-dores.html',                   name: 'Dores · Escala × Maturidade' },
+  { n: 7,  file: '07-divisor-m2.html',              name: 'Módulo 02 · O Produto' },
+  { n: 8,  file: '08-pilares.html',                 name: '5 Pilares do GE' },
+  { n: 9,  file: '09-jornada-aluno.html',           name: 'Jornada do Aluno' },
+  { n: 10, file: '10-modulos.html',                 name: 'Os 7 Módulos · visão geral' },
+  { n: 11, file: '11-m1-governanca.html',           name: 'M1 · Governança' },
+  { n: 12, file: '12-m2-planejamento.html',         name: 'M2 · Planejamento Estratégico' },
+  { n: 13, file: '13-m3-fundador.html',             name: 'M3 · O Papel do Fundador' },
+  { n: 14, file: '14-m4-cultura.html',              name: 'M4 · Cultura' },
+  { n: 15, file: '15-m5-vendas.html',               name: 'M5 · Ecossistema de Vendas' },
+  { n: 16, file: '16-m6-growth.html',               name: 'M6 · Mentalidade de Growth' },
+  { n: 17, file: '17-m7-ia.html',                   name: 'M7 · IA como Aliança' },
+  { n: 18, file: '18-board.html',                   name: 'Board Consultivo' },
+  { n: 19, file: '19-agenda-programa.html',         name: 'Agenda do Programa' },
+  { n: 20, file: '20-divisor-m3.html',              name: 'Módulo 03 · A Venda de Valor' },
+  { n: 21, file: '21-provocacao.html',              name: 'Provocação · preço primeiro' },
+  { n: 22, file: '22-dor-central.html',             name: 'Dor Central · founder dentro' },
+  { n: 23, file: '23-framework-5-passos.html',      name: 'Framework · 5 Passos' },
+  { n: 24, file: '24-divisor-m4.html',              name: 'Módulo 04 · Objeções' },
+  { n: 25, file: '25-obj-quote.html',               name: 'Objeção não é não' },
+  { n: 26, file: '26-obj-01-caro.html',             name: 'Objeção 01 · Está caro' },
+  { n: 27, file: '27-obj-02-pensar.html',           name: 'Objeção 02 · Preciso pensar' },
+  { n: 28, file: '28-obj-03-tempo.html',            name: 'Objeção 03 · Não tenho tempo' },
+  { n: 29, file: '29-obj-04-mba.html',              name: 'Objeção 04 · Já fiz MBA' },
+  { n: 30, file: '30-obj-05-bem.html',              name: 'Objeção 05 · Empresa está bem' },
+  { n: 31, file: '31-divisor-m5.html',              name: 'Módulo 05 · Melhores Práticas' },
+  { n: 32, file: '32-mp-quote.html',                name: 'Vendas não parecem vendas' },
+  { n: 33, file: '33-top-performers.html',          name: 'Top Performers · 6 práticas' },
+  { n: 34, file: '34-tabela-obj.html',              name: 'Tabela Rápida de Objeções' },
+  { n: 35, file: '35-encerramento.html',            name: 'Lembrete Final · Encerramento' },
+];
+
+const grid = document.getElementById('grid');
+slides.forEach(s => {
+  const a = document.createElement('a');
+  a.className = 'card';
+  a.href = s.file;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.innerHTML = `
+    <div class="preview"><iframe src="${s.file}" tabindex="-1" loading="lazy"></iframe></div>
+    <div class="info">
+      <span class="num">${String(s.n).padStart(2,'0')}</span>
+      <span class="name">${s.name}</span>
+      <span class="open">↗</span>
+    </div>`;
+  grid.appendChild(a);
+});
+
+// Scale thumbnails after layout
+function scaleAll() {
+  document.querySelectorAll('.card .preview iframe').forEach(iframe => {
+    const frame = iframe.parentElement;
+    const w = frame.clientWidth;
+    if (w === 0) return;
+    const s = w / 1600;
+    iframe.style.transform = `scale(${s})`;
+  });
+}
+
+// Wait for iframes to load
+document.querySelectorAll('.card .preview iframe').forEach(iframe => {
+  iframe.addEventListener('load', () => {
+    const frame = iframe.parentElement;
+    const w = frame.clientWidth;
+    if (w === 0) return;
+    const s = w / 1600;
+    iframe.style.transform = `scale(${s})`;
+  });
+});
+
+setTimeout(scaleAll, 800);
+setTimeout(scaleAll, 2000);
+window.addEventListener('resize', scaleAll);
+</script>
+</body>
+</html>

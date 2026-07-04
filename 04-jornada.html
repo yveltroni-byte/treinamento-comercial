@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>04 · Jornada do Empresário</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute; left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head .eyebrow { margin-bottom: 24px; }
+  .head h1 {
+    font-family: var(--f-display);
+    font-size: 64px; line-height: 1.05;
+    font-weight: 600; letter-spacing: -0.025em;
+    max-width: 1100px;
+  }
+  .head h1 em { font-style: italic; font-weight: 500; }
+  .head h1 .ln2 { color: var(--accent); }
+
+  .tl {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 380px;
+  }
+  .tl-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .tl-rule {
+    position: absolute;
+    left: 0; right: 0; top: 92px;
+    height: 1px;
+    background: var(--ink);
+  }
+  .step { padding-right: 24px; position: relative; }
+  .step .tag {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .step .yr {
+    font-family: var(--f-display);
+    font-size: 36px; line-height: 1; font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-top: 12px;
+  }
+  .step .dot {
+    position: absolute; left: 0; top: 84px;
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--ink); background: var(--bg);
+    border-radius: 50%;
+  }
+  .step.is-active .dot {
+    width: 20px; height: 20px; top: 82px;
+    background: var(--accent); border-color: var(--accent);
+  }
+  .step .ti {
+    font-family: var(--f-display);
+    font-size: 22px; font-weight: 600; line-height: 1.1;
+    margin-top: 36px; letter-spacing: -0.01em;
+  }
+  .step.is-active .ti { font-style: italic; font-weight: 500; }
+  .step .de {
+    font-family: var(--f-body);
+    font-size: 13px; line-height: 1.45;
+    color: var(--muted); margin-top: 10px;
+  }
+  .legend {
+    position: absolute; left: var(--pad); bottom: 60px;
+    font-family: var(--f-mono); font-size: 11px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Jornada do empresário">
+
+    <header class="head">
+      <div class="eyebrow">Módulo 01 · O Programa</div>
+      <h1>O G4 Gestão e Estratégia atua nas fases de <em>Escala</em> e <em>Maturidade</em>.</h1>
+    </header>
+
+    <section class="tl">
+      <div class="tl-grid">
+        <div class="tl-rule"></div>
+
+        <div class="step">
+          <div class="tag">Fase 01</div>
+          <div class="yr">Ideação</div>
+          <div class="dot"></div>
+          <div class="ti">Testes</div>
+          <div class="de">Conceito e modelo inicial.</div>
+        </div>
+
+        <div class="step">
+          <div class="tag">Fase 02</div>
+          <div class="yr">Sobrevivência</div>
+          <div class="dot"></div>
+          <div class="ti">Vendas</div>
+          <div class="de">Primeiras vendas e contratações.</div>
+        </div>
+
+        <div class="step">
+          <div class="tag">Fase 03</div>
+          <div class="yr">Tração</div>
+          <div class="dot"></div>
+          <div class="ti">Crescimento</div>
+          <div class="de">Break-even operacional.</div>
+        </div>
+
+        <div class="step is-active">
+          <div class="tag">Fase 04</div>
+          <div class="yr">Escala</div>
+          <div class="dot"></div>
+          <div class="ti">Aceleração</div>
+          <div class="de">Gestão, M&As, investimentos.</div>
+        </div>
+
+        <div class="step is-active">
+          <div class="tag">Fase 05</div>
+          <div class="yr">Maturidade</div>
+          <div class="dot"></div>
+          <div class="ti">Profissionalização</div>
+          <div class="de">Inovação e diversificação.</div>
+        </div>
+
+        <div class="step">
+          <div class="tag">Fase 06</div>
+          <div class="yr">Sucessão</div>
+          <div class="dot"></div>
+          <div class="ti">Saída</div>
+          <div class="de">Venda ou troca de geração.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="legend">As duas fases ativas (em dourado) são o foco do GE.</div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

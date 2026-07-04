@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>32 · Provocação · Melhores Práticas</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .quote-stage { position:absolute; inset:0; padding: 140px var(--pad) 96px; }
+  .label {
+    font-family: var(--f-mono);
+    font-size: 12px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .watermark {
+    position:absolute; top: 70px; left: 84px;
+    font-family: var(--f-display);
+    font-weight: 700; font-size: 320px; line-height: 1;
+    color: var(--ink); opacity: 0.06;
+    pointer-events: none; user-select: none;
+  }
+  .hero {
+    position:absolute; top: 220px; left: var(--pad); right: var(--pad);
+    display: grid; grid-template-columns: 8px 1fr;
+    column-gap: 56px; align-items: start;
+  }
+  .bar { width: 8px; align-self: stretch; background: var(--accent); min-height: 360px; }
+  .quote {
+    font-family: var(--f-display);
+    font-weight: 500; font-size: 72px; line-height: 1.1;
+    letter-spacing: -0.02em; color: var(--ink);
+    max-width: 1180px;
+  }
+  .quote .italic { font-style: italic; font-weight: 500; }
+  .attr {
+    margin-top: 56px;
+    font-family: var(--f-mono);
+    font-size: 14px; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .foot {
+    position:absolute; left: var(--pad); right: var(--pad); bottom: 96px;
+    display:flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--rule); padding-top: 18px;
+    font-family: var(--f-mono);
+    font-size: 13px; color: var(--muted);
+    letter-spacing: 0.16em;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Sobre melhores práticas">
+
+    <div class="quote-stage">
+
+      <div class="watermark" aria-hidden="true">&ldquo;</div>
+
+      <div class="label" style="position:absolute; top:120px; left:var(--pad);">As melhores vendas</div>
+
+      <div class="hero">
+        <div class="bar" aria-hidden="true"></div>
+        <div>
+          <p class="quote">
+            As melhores vendas <span class="italic">não parecem vendas</span> —<br>
+            parecem <span class="italic">conversas</span>.
+          </p>
+          <div class="attr">— Regra de ouro · Módulo 05</div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>Módulo 05 · Melhores Práticas</span>
+      </div>
+
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>05 · ICP e Dados Reais</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute; left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head .eyebrow { margin-bottom: 24px; }
+  .head h1 {
+    font-family: var(--f-display);
+    font-size: 72px; line-height: 1.0;
+    font-weight: 600; letter-spacing: -0.03em;
+  }
+  .head h1 em { font-style: italic; font-weight: 500; }
+
+  /* Perfil ideal — lado esquerdo */
+  .perfil {
+    position: absolute;
+    left: var(--pad);
+    top: 280px;
+    width: 600px;
+  }
+  .perfil .lbl {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .perfil ul {
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .perfil li {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    align-items: baseline;
+  }
+  .perfil li .k {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .perfil li .v {
+    font-family: var(--f-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .perfil li .v em { font-style: italic; color: var(--accent); }
+
+  /* Stats — lado direito */
+  .stats {
+    position: absolute;
+    right: var(--pad);
+    top: 280px;
+    width: 740px;
+    height: 530px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0;
+  }
+  .stat {
+    padding: 24px 0 0 32px;
+    border-left: 1px solid var(--rule);
+    position: relative;
+  }
+  .stat:nth-child(1), .stat:nth-child(2) { border-top: 1px solid var(--ink); padding-top: 32px; }
+  .stat .v {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 92px;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .stat .v .small { font-size: 48px; line-height: 1; margin-left: 2px; }
+  .stat .u {
+    font-family: var(--f-mono);
+    font-size: 12px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink);
+    margin-top: 12px;
+  }
+  .stat .l {
+    font-family: var(--f-body);
+    font-size: 14px; line-height: 1.45;
+    color: var(--muted);
+    margin-top: 10px;
+    max-width: 260px;
+  }
+  .stat--accent .v { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="ICP · Perfil ideal">
+
+    <header class="head">
+      <div class="eyebrow">Módulo 01 · O Programa</div>
+      <h1>Quem é o aluno <em>ideal</em>?</h1>
+    </header>
+
+    <section class="perfil">
+      <div class="lbl">Perfil Ideal</div>
+      <ul>
+        <li>
+          <span class="k">Cargo</span>
+          <span class="v">Sócio, fundador <em>ou</em> C-level</span>
+        </li>
+        <li>
+          <span class="k">Faturamento</span>
+          <span class="v">Acima de <em>R$ 10 milhões</em> ao ano</span>
+        </li>
+        <li>
+          <span class="k">Fase</span>
+          <span class="v">Escala ou Maturidade <em>com time formado</em></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="stats">
+      <div class="stat stat--accent">
+        <div class="v">9.023</div>
+        <div class="u">alunos formados</div>
+        <div class="l">Histórico acumulado de todas as edições do G4.</div>
+      </div>
+      <div class="stat">
+        <div class="v">7.030</div>
+        <div class="u">empresas participantes</div>
+        <div class="l">Empresas que já passaram pela jornada G4.</div>
+      </div>
+      <div class="stat">
+        <div class="v">60,8<span class="small">%</span></div>
+        <div class="u">faturam entre R$ 10M e R$ 500M</div>
+        <div class="l">Concentração do público nas faixas de Escala e Maturidade.</div>
+      </div>
+      <div class="stat">
+        <div class="v">R$ 71<span class="small">M</span></div>
+        <div class="u">faturamento anual médio</div>
+        <div class="l">Ticket médio das empresas que contratam o GE.</div>
+      </div>
+    </section>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

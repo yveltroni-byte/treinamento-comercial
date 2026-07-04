@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>10 · Os 7 Módulos</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .header {
+    position: absolute;
+    left: var(--pad); top: 110px; right: var(--pad);
+  }
+  .header .eyebrow { margin-bottom: 24px; }
+  .header h1 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 64px; line-height: 1.0;
+    letter-spacing: -0.025em;
+    max-width: 1100px;
+  }
+  .header h1 em { font-style: italic; font-weight: 500; }
+
+  .list {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 240px;
+  }
+  .li {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 320px;
+    column-gap: 32px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .li:last-child { border-bottom: 1px solid var(--ink); }
+  .li .n {
+    font-family: var(--f-mono);
+    font-size: 12px; letter-spacing: 0.18em;
+    color: var(--muted);
+  }
+  .li .t {
+    font-family: var(--f-display);
+    font-size: 22px; line-height: 1.2;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .li .t em { font-style: italic; font-weight: 600; }
+  .li .p {
+    font-family: var(--f-text);
+    font-size: 13px; line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .li .p strong {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .li .m {
+    font-family: var(--f-text);
+    font-size: 14px;
+    color: var(--ink-2);
+    text-align: right;
+    line-height: 1.35;
+  }
+  .li .m small {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Visão geral · 7 módulos">
+
+    <header class="header">
+      <div class="eyebrow">Módulo 02 · O Produto em Detalhes</div>
+      <h1>Os <em>7 módulos</em> · visão geral.</h1>
+    </header>
+
+    <section class="list">
+
+      <div class="li">
+        <div class="n">M1</div>
+        <div class="t">Governança, sistema de gestão e sociedade</div>
+        <div class="p"><strong>Pilar</strong>Legado</div>
+        <div class="m">Rogerio Melzi<small>+ Carol Audi</small></div>
+      </div>
+
+      <div class="li">
+        <div class="n">M2</div>
+        <div class="t">Planejamento estratégico na prática</div>
+        <div class="p"><strong>Pilar</strong>Estratégia & Gestão</div>
+        <div class="m">Antonio Napole<small>+ Julian Tonioli</small></div>
+      </div>
+
+      <div class="li">
+        <div class="n">M3</div>
+        <div class="t">O papel do fundador na estratégia, gestão e cultura</div>
+        <div class="p"><strong>Pilar</strong>Comando</div>
+        <div class="m">Tallis Gomes<small></small></div>
+      </div>
+
+      <div class="li">
+        <div class="n">M4</div>
+        <div class="t">Cultura: a 6ª marcha da estratégia</div>
+        <div class="p"><strong>Pilar</strong>Comando</div>
+        <div class="m">Maria Candida<small>+ Antonio Santos</small></div>
+      </div>
+
+      <div class="li">
+        <div class="n">M5</div>
+        <div class="t">Ecossistema de vendas</div>
+        <div class="p"><strong>Pilar</strong>Escala</div>
+        <div class="m">Alfredo Soares<small></small></div>
+      </div>
+
+      <div class="li">
+        <div class="n">M6</div>
+        <div class="t">Mentalidade de Growth</div>
+        <div class="p"><strong>Pilar</strong>Escala</div>
+        <div class="m">Bruno Nardon<small></small></div>
+      </div>
+
+      <div class="li">
+        <div class="n">M7</div>
+        <div class="t">IA como <em>aliança</em> estratégica</div>
+        <div class="p"><strong>Pilar</strong>Aliança</div>
+        <div class="m">Joao Vitor<small></small></div>
+      </div>
+
+    </section>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>33 · Top Performers · 6 práticas</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute; left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head .eyebrow { margin-bottom: 24px; }
+  .head h1 {
+    font-family: var(--f-display);
+    font-weight: 600; font-size: 64px; line-height: 1.0;
+    letter-spacing: -0.025em;
+    max-width: 1100px;
+  }
+  .head h1 em { font-style: italic; font-weight: 500; }
+
+  /* 2 colunas × 3 linhas */
+  .grid {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 250px; bottom: 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0;
+    row-gap: 0;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 24px 32px 24px 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .item:nth-child(odd) {
+    border-left: 1px solid var(--ink);
+    padding-left: 0;
+  }
+  .item:nth-child(even) {
+    padding-left: 32px;
+  }
+  .item:nth-child(1), .item:nth-child(2) { border-top: 1px solid var(--ink); }
+  .item .n {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+  }
+  .item h3 {
+    font-family: var(--f-display);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .item h3 em { font-style: italic; font-weight: 500; }
+  .item p {
+    font-family: var(--f-text);
+    font-size: 14px; line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 460px;
+  }
+
+  .foot {
+    position: absolute;
+    left: var(--pad); right: var(--pad); bottom: 56px;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; justify-content: space-between;
+  }
+  .foot em { color: var(--accent); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Top Performers · 6 práticas">
+
+    <header class="head">
+      <div class="eyebrow">Módulo 05 · Melhores Práticas</div>
+      <h1>O que os <em>top performers</em> fazem diferente.</h1>
+    </header>
+
+    <div class="grid">
+
+      <div class="item">
+        <div class="n">01</div>
+        <div>
+          <h3>Pesquisam <em>antes</em> de ligar</h3>
+          <p>Sabem o setor, o porte e o contexto do prospect antes da primeira abordagem. Chegam com hipótese de dor, não com roteiro.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="n">02</div>
+        <div>
+          <h3>Abrem com <em>depoimento</em></h3>
+          <p>A primeira coisa que o cliente ouve é o resultado de alguém parecido com ele — não a descrição do programa.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="n">03</div>
+        <div>
+          <h3>Escutam mais do que <em>falam</em></h3>
+          <p>Regra: 70% ouvindo, 30% falando. Quem faz mais perguntas controla a conversa sem parecer agressivo.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="n">04</div>
+        <div>
+          <h3>Qualificam <em>antes</em> de apresentar</h3>
+          <p>Não mostram o programa antes de confirmar: o cliente tem perfil, tem orçamento e tem urgência?</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="n">05</div>
+        <div>
+          <h3>Tratam objeção como <em>informação</em></h3>
+          <p>Cada objeção é um dado sobre onde o cliente está. Não defendem — perguntam mais.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="n">06</div>
+        <div>
+          <h3>Usam datas reais para <em>criar urgência</em></h3>
+          <p>Calendário de turmas como deadline genuíno — não pressão artificial.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="foot">
+      <span>Comportamentos <em>observáveis</em>, não técnicas de vendas.</span>
+      <span>6 práticas · todas treináveis.</span>
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

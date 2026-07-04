@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>22 · Dor Central</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .label {
+    position: absolute; top: 110px; left: var(--pad);
+    font-family: var(--f-mono);
+    font-size: 12px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .thesis {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 200px; bottom: 200px;
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    column-gap: 56px;
+    align-items: center;
+  }
+  .bar { width: 8px; height: 100%; background: var(--accent); }
+  .quote {
+    font-family: var(--f-display);
+    font-weight: 500; font-size: 84px; line-height: 1.05;
+    letter-spacing: -0.025em; color: var(--ink);
+    max-width: 1200px;
+  }
+  .quote em { font-style: italic; font-weight: 500; color: var(--accent); }
+  .lede {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    bottom: 110px;
+    font-family: var(--f-text);
+    font-size: 17px; line-height: 1.5;
+    color: var(--ink-2);
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+  }
+  .lede .l {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .lede .t em { font-style: italic; color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="A dor central">
+
+    <div class="label">Módulo 03 · A Venda de Valor</div>
+
+    <div class="thesis">
+      <div class="bar"></div>
+      <p class="quote">
+        A empresa funciona.<br>
+        Mas só funciona com o<br>
+        <em>founder dentro</em>.
+      </p>
+    </div>
+
+    <div class="lede">
+      <span class="l">Por que essa é a dor</span>
+      <span class="t">Esta é a dor que você deve fazer o cliente verbalizar <em>antes</em> de apresentar o programa. Aparece em 9.023 alunos, 34 turmas, 13 gravações de mentoria analisadas. <em>Antes de mostrar o que o GE é, deixe o cliente contar por que ele precisa disso.</em></span>
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Objeção #05 · Minha empresa não precisa disso</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute; left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head .eyebrow { margin-bottom: 24px; }
+  .head h1 {
+    font-family: var(--f-display);
+    font-weight: 600; font-size: 60px; line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+  .head h1 em { font-style: italic; font-weight: 500; }
+
+  /* Box da objeção em si */
+  .obj-box {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 250px;
+    background: var(--navy-600);
+    color: var(--paper);
+    padding: 32px 40px;
+    border-left: 4px solid var(--accent);
+  }
+  .obj-box .lbl {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-300);
+    margin-bottom: 10px;
+  }
+  .obj-box .obj {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: 32px; line-height: 1.15;
+    font-weight: 500;
+    color: var(--paper);
+  }
+  .obj-box .diag {
+    font-family: var(--f-text);
+    font-size: 15px; line-height: 1.5;
+    color: var(--navy-100);
+    margin-top: 14px;
+    max-width: 900px;
+  }
+
+  /* 4 passos */
+  .passos {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 460px; bottom: 110px;
+  }
+  .passos h2 {
+    font-family: var(--f-mono);
+    font-size: 12px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .passo {
+    display: grid;
+    grid-template-columns: 50px 220px 1fr;
+    column-gap: 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .passo:last-child { border-bottom: 1px solid var(--ink); }
+  .passo .n {
+    font-family: var(--f-mono);
+    font-size: 13px; color: var(--muted);
+    letter-spacing: 0.18em;
+  }
+  .passo .name {
+    font-family: var(--f-display);
+    font-size: 18px; font-weight: 600;
+    color: var(--ink);
+  }
+  .passo .txt {
+    font-family: var(--f-text);
+    font-size: 15px; line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .passo .txt em { font-style: italic; color: var(--accent); font-weight: 500; }
+
+  /* Tip */
+  .tip {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    bottom: 56px;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    display: flex; gap: 18px; align-items: baseline;
+  }
+  .tip .l {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .tip .t {
+    font-family: var(--f-text);
+    font-size: 15px; line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .tip em { font-style: italic; color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Objeções · #05">
+
+    <header class="head">
+      <div class="eyebrow">Módulo 04 · Objeções · #05 de 5</div>
+      <h1>Objeção #05: <em>Minha empresa não precisa disso</em></h1>
+    </header>
+
+    <div class="obj-box">
+      <div class="lbl">Objeção do cliente</div>
+      <p class="obj">"Minha empresa está bem. Não preciso disso agora."</p>
+      <p class="diag">O cliente não percebe o custo de oportunidade do status quo. A urgência não foi criada.</p>
+    </div>
+
+    <section class="passos">
+      <h2>Como responder · 4 passos</h2>
+      <div class="passo">
+        <span class="n">01</span>
+        <span class="name">Explore o “está bem”</span>
+        <span class="txt">Que bom! Me conta — o que está funcionando bem? E o que você gostaria de melhorar?</span>
+      </div>
+      <div class="passo">
+        <span class="n">02</span>
+        <span class="name">Encontre o gargalo</span>
+        <span class="txt">E quando você imagina o negócio daqui a 3 anos, o que você precisa resolver?</span>
+      </div>
+      <div class="passo">
+        <span class="n">03</span>
+        <span class="name">Urgência por custo de oportunidade</span>
+        <span class="txt">Cada mês sem resolver custa X. O melhor momento para agir é antes que vire problema maior.</span>
+      </div>
+      <div class="passo">
+        <span class="n">04</span>
+        <span class="name">Use dado</span>
+        <span class="txt">60% dos founders que entram no GE acham que estão bem. Saem com 3 pontos cegos identificados.</span>
+      </div>
+    </section>
+
+    <div class="tip">
+      <span class="l">Dica</span>
+      <span class="t">Empresa “bem” é um ICP valioso, mas difícil. A chave é criar urgência pelo custo de oportunidade, não pela dor imediata.</span>
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

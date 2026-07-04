@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>01 · Capa — Treinamento Comercial</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="">
+
+    <div style="position:absolute; top:var(--pad); left:var(--pad); display:flex; align-items:flex-start; gap:24px;">
+      <div style="width:8px;height:96px;background:var(--accent);"></div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Treinamento Comercial · G4 Gestão e Estratégia</div>
+      </div>
+    </div>
+
+    <div style="position:absolute; left:var(--pad); bottom:140px; max-width:1300px;">
+      <h1 class="h-display" style="font-size:140px;">
+        Conhecimento<br>
+        de <span style="font-style:italic; font-weight:400;">Produto</span>
+        <span style="color:var(--accent);">.</span>
+      </h1>
+      <p style="margin-top:32px; font-size:24px; line-height:1.4; max-width:780px; color:var(--ink-2); font-weight:400;">
+        Proposta de Valor · Objeções · Melhores Práticas
+      </p>
+    </div>
+
+    <div style="position:absolute; left:var(--pad); bottom:48px; right:160px; display:flex; justify-content:space-between; align-items:end; border-top:1px solid var(--ink); padding-top:18px;">
+      <div class="mono" style="font-size:13px;">Uso interno · Time Comercial G4</div>
+      <div class="mono" style="font-size:13px;">JUL · 2026</div>
+      <div class="mono" style="font-size:13px;">G4 Educação</div>
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

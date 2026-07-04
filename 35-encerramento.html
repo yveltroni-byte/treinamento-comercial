@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>35 · Encerramento</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute; left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head h1 {
+    font-family: var(--f-display);
+    font-weight: 500; font-size: 88px; line-height: 1.0;
+    letter-spacing: -0.03em;
+  }
+  .head h1 em { font-style: italic; font-weight: 400; }
+  .head h1 .accent { color: var(--accent); }
+
+  /* Lista de lembretes (à esquerda) */
+  .list {
+    position: absolute;
+    left: var(--pad);
+    top: 320px; bottom: 110px;
+    width: 920px;
+  }
+  .li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .li:last-child { border-bottom: 1px solid var(--ink); }
+  .li .n {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+  }
+  .li .t {
+    font-family: var(--f-text);
+    font-size: 16px; line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .li .t em { font-style: italic; color: var(--ink); font-weight: 500; }
+
+  /* Rail direita — encerramento */
+  .s35-rail {
+    position: absolute;
+    right: var(--pad);
+    top: 320px; bottom: 110px;
+    width: 320px;
+    padding-top: 24px;
+    border-top: 1px solid var(--ink);
+  }
+  .s35-rail .label {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .s35-rail .quote-mini {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: 26px; line-height: 1.25;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .s35-rail .quote-mini .accent { color: var(--accent); font-style: normal; }
+  .s35-rail .item {
+    font-family: var(--f-text);
+    font-weight: 400;
+    font-size: 16px; line-height: 1.5;
+    color: var(--ink);
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .s35-rail .item strong {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Lembrete final · Encerramento">
+
+    <header class="head">
+      <h1>O preço é a <em>consequência</em>.<br>
+      <span class="accent">Nunca a âncora.</span></h1>
+    </header>
+
+    <section class="list">
+      <div class="li">
+        <div class="n">01</div>
+        <div class="t">Descubra a dor <em>antes</em> de mostrar o produto — use as dores do ICP como espelho.</div>
+      </div>
+      <div class="li">
+        <div class="n">02</div>
+        <div class="t">Faça o cliente <em>quantificar</em> o custo do problema antes de apresentar o investimento.</div>
+      </div>
+      <div class="li">
+        <div class="n">03</div>
+        <div class="t">Use depoimentos <em>reais</em> — não promessas. Leonardo +25%, Elisa +75%.</div>
+      </div>
+      <div class="li">
+        <div class="n">04</div>
+        <div class="t">Qualifique <em>antes</em> de apresentar: perfil, urgência, decisor.</div>
+      </div>
+      <div class="li">
+        <div class="n">05</div>
+        <div class="t">Cada objeção é uma <em>oportunidade</em> de aprofundar a dor, não de defender o produto.</div>
+      </div>
+      <div class="li">
+        <div class="n">06</div>
+        <div class="t">Os mentores <em>não</em> são professores — eles fundaram empresas bilionárias. Use isso.</div>
+      </div>
+      <div class="li">
+        <div class="n">07</div>
+        <div class="t">O Board Consultivo é <em>exclusivo</em>: o aluno apresenta o próprio case. Isso não existe em MBA.</div>
+      </div>
+    </section>
+
+    <aside class="s35-rail">
+      <div class="label">Para o próximo contato</div>
+      <p class="quote-mini">"A melhor venda é a <span class="accent">próxima</span>."</p>
+
+      <div class="item">
+        <strong>01 · Registrar</strong>
+        Salve este contato no CRM com a dor verbalizada e o próximo passo combinado.
+      </div>
+      <div class="item">
+        <strong>02 · Follow-up</strong>
+        Em até 48h, envie o material combinado + depoimento relevante ao perfil do lead.
+      </div>
+      <div class="item">
+        <strong>03 · Próxima turma</strong>
+        Sempre que possível, amarre o follow-up à data da próxima edição do GE.
+      </div>
+    </aside>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

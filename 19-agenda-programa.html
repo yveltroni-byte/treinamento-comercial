@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>19 · Agenda do Programa</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute; left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head .eyebrow { margin-bottom: 24px; }
+  .head h1 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 60px; line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+  .head h1 em { font-style: italic; font-weight: 500; }
+
+  /* 4 colunas: Dia 1, 2, 3, 4 */
+  .grid {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 260px; bottom: 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    column-gap: 0;
+  }
+  .dia {
+    padding: 0 24px;
+    border-left: 1px solid var(--rule);
+    display: flex; flex-direction: column;
+  }
+  .dia:first-child { border-left: 1px solid var(--ink); padding-left: 0; }
+  .dia:last-child { padding-right: 0; }
+  .dia .tag {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .dia .h {
+    font-family: var(--f-mono);
+    font-size: 12px; letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .dia h2 {
+    font-family: var(--f-display);
+    font-size: 36px; font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.0;
+  }
+  .dia ul { list-style: none; }
+  .dia li {
+    font-family: var(--f-text);
+    font-size: 14px; line-height: 1.45;
+    color: var(--ink-2);
+    padding: 10px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .dia li:first-child { border-top: 1px solid var(--ink); }
+
+  .foot {
+    position: absolute;
+    left: var(--pad); right: var(--pad); bottom: 56px;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+  .foot em { color: var(--accent); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Referência para vendas · Agenda">
+
+    <header class="head">
+      <div class="eyebrow">Módulo 02 · O Produto</div>
+      <h1>Agenda do <em>programa</em> · referência para vendas.</h1>
+    </header>
+
+    <div class="grid">
+
+      <div class="dia">
+        <div class="tag">Dia 1</div>
+        <div class="h">17h — noite</div>
+        <h2>01</h2>
+        <ul>
+          <li>Jantar de Negócios by Club.</li>
+          <li>Aula Tallis Gomes — Estratégias de crescimento e cultura.</li>
+          <li>Aula Alfredo Soares — Ecossistema de vendas.</li>
+          <li>Mentoria com Tallis Gomes.</li>
+        </ul>
+      </div>
+
+      <div class="dia">
+        <div class="tag">Dia 2</div>
+        <div class="h">Dia completo</div>
+        <h2>02</h2>
+        <ul>
+          <li>Aula Bruno Nardon — Mentalidade de Growth.</li>
+          <li>Mentor convidado — Cultura.</li>
+          <li>Mentor convidado — Planejamento Estratégico.</li>
+          <li>Mentor convidado — Governança e Partnership.</li>
+          <li>Mentoria com Bruno Nardon.</li>
+        </ul>
+      </div>
+
+      <div class="dia">
+        <div class="tag">Dia 3</div>
+        <div class="h">Dia completo</div>
+        <h2>03</h2>
+        <ul>
+          <li>Mentor convidado — IA como aliança estratégica.</li>
+          <li>Mentoria com Alfredo Soares.</li>
+          <li>Mentorias coletivas com founders (TAN).</li>
+          <li>Board Consultivo — cases da turma.</li>
+          <li>Conteúdo by G4 Club.</li>
+        </ul>
+      </div>
+
+      <div class="dia">
+        <div class="tag">Dia 4</div>
+        <div class="h">Dia completo</div>
+        <h2>04</h2>
+        <ul>
+          <li>Mentorias personalizadas.</li>
+          <li>Board Consultivo — encerramento.</li>
+          <li>Aula final: Os Próximos 90 Dias.</li>
+          <li>Network e confraternização.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="foot">
+      <em>*</em> Cronograma representativo. Horários e mentores convidados podem variar a cada edição.
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

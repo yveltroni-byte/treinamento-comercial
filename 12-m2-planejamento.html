@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>M2 · Estratégia & Gestão</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .head {
+    position: absolute;
+    left: var(--pad); right: var(--pad); top: 110px;
+  }
+  .head .eyebrow { margin-bottom: 24px; }
+  .head h1 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 64px; line-height: 1.0;
+    letter-spacing: -0.025em;
+    max-width: 1100px;
+  }
+  .head h1 em { font-style: italic; font-weight: 500; }
+
+  /* Layout 2 colunas: O que aprende | Mentores */
+  .wrap {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 320px; bottom: 100px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    column-gap: 64px;
+  }
+
+  .col-aprende h2, .col-mentores h2 {
+    font-family: var(--f-mono);
+    font-size: 12px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  .col-aprende ul {
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .col-aprende li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--f-text);
+    font-size: 16px; line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .col-aprende li .n {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.16em;
+  }
+
+  .mentor {
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .mentor:first-of-type { border-top: 1px solid var(--ink); }
+  .mentor .nm {
+    font-family: var(--f-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .mentor .bio {
+    font-family: var(--f-text);
+    font-size: 14px; line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .argumento {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    bottom: 56px;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    font-family: var(--f-text);
+    font-size: 15px; line-height: 1.5;
+    color: var(--ink-2);
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+  }
+  .argumento .lbl {
+    font-family: var(--f-mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .argumento em { font-style: italic; color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Módulo M2 · Estratégia & Gestão">
+
+    <header class="head">
+      <div class="eyebrow">Módulo 02 · O Produto · M2</div>
+      <h1>Planejamento estratégico<br>na prática.</h1>
+    </header>
+
+    <div class="wrap">
+
+      <section class="col-aprende">
+        <h2>O que o aluno aprende</h2>
+        <ul>
+          <li><span class="n">01</span>Identificação do mercado e análise de concorrentes.</li>
+          <li><span class="n">02</span>Avaliação do posicionamento atual vs. potencial de mercado.</li>
+          <li><span class="n">03</span>Desenvolvimento de visão de longo prazo e definição de resultados.</li>
+          <li><span class="n">04</span>Transformação de ambições em ações com metas e indicadores claros.</li>
+        </ul>
+      </section>
+
+      <section class="col-mentores">
+        <h2>Mentor(es) responsável(is)</h2>
+        <div class="mentor">
+          <div class="nm">Antonio Napole</div>
+          <div class="bio">Sócio-fundador Auddas. Membro do Conselho Grupo Cavalca. CSAT 4,69.</div>
+        </div>
+        <div class="mentor">
+          <div class="nm">Julian Tonioli</div>
+          <div class="bio">Sócio-fundador Auddas. Fundador da Spring Wireless. CSAT 4,39.</div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="argumento">
+      <span class="lbl">Argumento</span>
+      <span>A maioria dos founders sabe o que quer — não sabe como cascatear para o time. Este módulo resolve exatamente isso.</span>
+    </div>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>08 · 5 Pilares do GE</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .hdr {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 110px;
+  }
+  .hdr .eyebrow { margin-bottom: 24px; }
+  .hdr h1 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 1100px;
+  }
+  .hdr h1 em { font-style: italic; font-weight: 500; }
+
+  /* 5 colunas em vez de 3 */
+  .axes {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 280px; bottom: 80px;
+    display: flex;
+    border-top: 1px solid var(--ink);
+  }
+  .axis {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 0 0;
+    border-right: 1px solid var(--rule);
+  }
+  .axis:last-child { border-right: none; padding-right: 0; }
+  .axis .n {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+  }
+  .axis .lbl {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 32px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-top: 12px;
+  }
+  .axis .txt {
+    font-family: var(--f-text);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    margin-top: 16px;
+    flex: 1;
+  }
+  .axis .ex {
+    font-family: var(--f-text);
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    margin-bottom: 0;
+  }
+  .axis--accent .lbl { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="slide" data-section="Estrutura do GE">
+
+    <header class="hdr">
+      <div class="eyebrow">Módulo 02 · O Produto em Detalhes</div>
+      <h1>Os <em>5 pilares</em> do G4 Gestão e Estratégia.</h1>
+    </header>
+
+    <section class="axes" aria-label="5 pilares do GE">
+
+      <div class="axis axis--accent">
+        <div class="n">P01</div>
+        <div class="lbl">Comando</div>
+        <div class="txt">Cultura como fundamento da estratégia. Líderes que constroem culturas fortes criam empresas inquebráveis.</div>
+        <div class="ex">Cultura antes do produto.</div>
+      </div>
+
+      <div class="axis">
+        <div class="n">P02</div>
+        <div class="lbl">Estratégia<br>& Gestão</div>
+        <div class="txt">Arquitetura do crescimento sustentável. Estratégia se revela nas escolhas do fundador com tempo, energia e capital.</div>
+        <div class="ex">Onde investir primeiro.</div>
+      </div>
+
+      <div class="axis">
+        <div class="n">P03</div>
+        <div class="lbl">Escala</div>
+        <div class="txt">Crescimento com margem e autonomia. Escalar não é crescer mais rápido — é crescer com previsibilidade e rentabilidade.</div>
+        <div class="ex">Previsibilidade &gt; velocidade.</div>
+      </div>
+
+      <div class="axis">
+        <div class="n">P04</div>
+        <div class="lbl">Legado</div>
+        <div class="txt">Governança, sistema de gestão e sociedade. O legado começa quando o fundador para de centralizar e institucionaliza.</div>
+        <div class="ex">Institucionalizar para perenizar.</div>
+      </div>
+
+      <div class="axis">
+        <div class="n">P05</div>
+        <div class="lbl">Aliança</div>
+        <div class="txt">Conexões estratégicas e ecossistema. A resposta para seus desafios pode estar em uma conversa com quem já passou por eles.</div>
+        <div class="ex">Rede de founders.</div>
+      </div>
+
+    </section>
+
+  </article>
+</div>
+<script>
+  const slide = document.querySelector('.slide');
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    slide.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>
